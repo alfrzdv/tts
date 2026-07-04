@@ -1,0 +1,9 @@
+/* Monolith webfonts.
+   Substitution note: the brand spec calls for a "Berkeley Mono vibe".
+   Berkeley Mono is a paid license, so we ship the closest free matches:
+   - Martian Mono  -> squarish, blocky DISPLAY face (logo, headlines, big numbers)
+   - JetBrains Mono -> clean terminal BODY / UI / code face
+   If you own Berkeley Mono (or TX-02), drop the woff2 here and swap the
+   @font-face src + the --font-display / --font-mono values in typography.css. */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Martian+Mono:wght@400;500;600;700;800&display=swap");

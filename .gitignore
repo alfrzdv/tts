@@ -1,0 +1,23 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Suara: model & data berat (JANGAN di-commit, CLAUDE.md §1.6 & §11) ---
+models/                 # .pth/.index RVC + sample training (consent-bound)
+outputs/                # audio hasil generate
+data/*.db               # SQLite runtime
+voice.zip               # sample suara mentah target
+
+# --- PyInstaller ---
+build/
+dist/
+*.spec.bak
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

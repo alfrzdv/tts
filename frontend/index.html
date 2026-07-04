@@ -1,0 +1,67 @@
+<!-- suara — shell UI (Monolith). Fase 1: semua view render + nav jalan, data mock.
+     Frontend vanilla (HTML/CSS/JS), no framework — sesuai CLAUDE.md §2. -->
+<!doctype html>
+<html lang="id" data-accent="mono">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>suara</title>
+  <link rel="stylesheet" href="styles/monolith/styles.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <!-- ===== TOPBAR (38px) ===== -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="wordmark mono-display">suara</span>
+      <span class="topbar__ver" id="ver">v0.0.1</span>
+    </div>
+    <div class="topbar__meta mono-kicker" id="topbar-phase">phase 1 · ui shell</div>
+  </header>
+
+  <!-- ===== BODY: sidebar + content ===== -->
+  <div class="shell">
+    <!-- Sidebar nav (240px) -->
+    <nav class="sidebar" id="nav">
+      <div class="sidebar__kicker mono-kicker">views</div>
+      <button class="navitem is-active" data-view="generate">
+        <i data-lucide="audio-lines"></i><span>Generate</span>
+      </button>
+      <button class="navitem" data-view="history">
+        <i data-lucide="history"></i><span>History</span>
+      </button>
+      <button class="navitem" data-view="overrides">
+        <i data-lucide="replace"></i><span>Overrides</span>
+      </button>
+      <button class="navitem" data-view="models">
+        <i data-lucide="box"></i><span>Models</span>
+      </button>
+      <button class="navitem" data-view="settings">
+        <i data-lucide="sliders-horizontal"></i><span>Settings</span>
+      </button>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__kicker mono-kicker">runtime</div>
+        <div class="kv"><span>python</span><b id="rt-python">—</b></div>
+        <div class="kv"><span>device</span><b id="rt-device">—</b></div>
+      </div>
+    </nav>
+
+    <!-- Content area (scroll sendiri) — view di-mount di sini oleh views.js -->
+    <main class="content" id="content"></main>
+  </div>
+
+  <!-- ===== STATUSBAR (26px) ===== -->
+  <footer class="statusbar mono-kicker">
+    <span class="status-dot" id="st-dot" data-state="pending"></span>
+    <span id="st-text">connecting…</span>
+    <span class="statusbar__spacer"></span>
+    <span id="st-runtime">—</span>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

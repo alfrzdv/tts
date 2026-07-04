@@ -1,0 +1,34 @@
+# Suara — dependencies. PIN Python 3.11 (bukan 3.14 default di mesin ini).
+# Torch/transformers/RVC belum punya wheel buat 3.14 → wajib venv 3.11.
+#
+# Dibagi per-fase biar exe tetep ramping & install nggak keborong sekaligus.
+
+# --- Fase 0: scaffold (UI shell + server + db) ------------------------------
+pywebview==5.3.2
+flask==3.0.3
+
+# --- Fase 2: pipeline TTS ---------------------------------------------------
+# torch CPU: install dari index pytorch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch                            # 2.x CPU (RVC nanti bisa swap ke build CUDA)
+numpy<2                          # <2 biar aman sama torch/transformers
+soundfile
+langdetect
+transformers==4.44.2             # VITS: facebook/mms-tts-ind & -eng
+# CATATAN: Piper DIGANTI mms-tts-eng (piper-phonemize nggak ada wheel win/py3.11).
+
+# --- Fase 3: RVC inference (LOKAL, fairseq-free) ----------------------------
+# Engine RVC v2 dijalanin torch lokal. Fairseq (content encoder) DIGANTI
+# ContentVec via transformers 'lengyue233/content-vec-best'. Synthesizer +
+# pipeline vendored dari RVC-Project di backend/pipeline/rvc_lib/.
+faiss-cpu                        # retrieval index (.index)
+librosa                          # resample + rms untuk pipeline RVC
+torchcrepe                       # ekstraksi F0 (pip-clean; ganti rmvpe/fairseq)
+# CATATAN: rvc-python & fairseq/fairseq2 TIDAK bisa (no wheel win+py3.11).
+# Training di Colab pakai Applio (notebooks/rvc_training_colab.ipynb).
+# GPU: inference CPU ~12-20s/klip. Buat ngebut, swap torch ke build CUDA
+#   (cu121) — RTX 3050 6GB cukup buat inference RVC.
+
+# --- Fase 5: packaging ------------------------------------------------------
+# pyinstaller==6.10.0
+# imageio-ffmpeg                 # buat export mp3 (fase polish)
