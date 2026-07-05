@@ -6,10 +6,14 @@ venv/
 *.egg-info/
 
 # --- Suara: model & data berat (JANGAN di-commit, CLAUDE.md §1.6 & §11) ---
-models/                 # .pth/.index RVC + sample training (consent-bound)
-outputs/                # audio hasil generate
-data/*.db               # SQLite runtime
-voice.zip               # sample suara mentah target
+# catatan: komentar .gitignore harus di baris sendiri — komentar inline bikin pattern nggak jalan
+# models/  = .pth/.index RVC + hf-cache + sample training (consent-bound)
+# outputs/ = audio hasil generate
+# voice.zip = sample suara mentah target
+models/
+outputs/
+data/*.db
+voice.zip
 
 # --- PyInstaller ---
 build/
@@ -21,3 +25,5 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+.CLAUDE.md
